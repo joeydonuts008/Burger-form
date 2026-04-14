@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div id="app">
+  <div class="app-grid">
+    <section class="menu-container">
+      <div class="menu-header">
+        <h2>Menu</h2>
+        <p>Choose your favorites and add them to your cart.</p>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item" v-for="menu in menuItems" :key="menu.id">
+          <img :src="menu.image" class="product-img">
+          <div class="details">
+            <h4>{{ menu.name }}</h4>
+            <p>{{ menu.description }}</p>
+            <span class="price">${{ menu.price.toFixed(2) }}</span>
+          </div>
+          <button class="add-button" @click="addToCart(menu)">Add to cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cart-container">
+      <div class="card">
+        <div class="cart-items">
+          <div class="header">
+            <h1>Shopping Cart</h1>
+            <span>{{ itemCount }} items</span>
+          </div>
+          <div class="item" v-for="(item, index) in cartItems" :key="item.id">
+            <img :src="item.image" class="product-img">
+            <div class="details">
+              <h4>{{ item.name }}</h4>
+              <p>{{ item.description }}</p>
+            </div>
+            <div class="quantity">
+              <button @click="updateQuantity(item, -1)">-</button>
+              <input type="number" min="1" v-model.number="item.quantity">
+              <button @click="updateQuantity(item, 1)">+</button>
+            </div>
+            <div class="price">${{ (item.price * item.quantity).toFixed(2) }}</div>
+            <i class="fas fa-times remove" @click="removeItem(index)"></i>
+          </div>
+        </div>
+
+        <div class="summary">
+          <h2>Summary</h2>
+          <div class="summary-row">
+            <span>Items</span>
+            <span>${{ cartSubtotal.toFixed(2) }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>${{ deliveryFee.toFixed(2) }}</span>
+          </div>
+          <div class="summary-row" v-if="discountAmount > 0">
+            <span>Discount</span>
+            <span>-${{ discountAmount.toFixed(2) }}</span>
+          </div>
+          <div class="coupon-row">
+            <input type="text" v-model="couponCode" placeholder="Promo code">
+            <button class="apply" @click="applyCoupon">Apply</button>
+          </div>
+          <div class="coupon-message">{{ couponMessage }}</div>
+          <div class="total">
+            <span>Total</span>
+            <span>${{ total.toFixed(2) }}</span>
+          </div>
+          <button class="checkout">Checkout</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script src="js/vue.js"></script>
+</body>
+</html>
