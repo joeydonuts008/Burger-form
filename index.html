@@ -20,7 +20,22 @@
           <div class="details">
             <h4>{{ menu.name }}</h4>
             <p>{{ menu.description }}</p>
-            <span class="price">${{ menu.price.toFixed(2) }}</span>
+            <div class="menu-footer">
+              <span class="price">${{ menu.price.toFixed(2) }}</span>
+              <div class="menu-quantity">
+                <button type="button" @click="menu.quantity = Math.max(1, menu.quantity - 1)">-</button>
+                <input type="number" min="1" v-model.number="menu.quantity">
+                <button type="button" @click="menu.quantity = menu.quantity + 1">+</button>
+              </div>
+            </div>
+          </div>
+          <div v-if="menu.id === 1" class="toppings">
+            <h5>Choose Toppings:</h5>
+            <div class="topping-options">
+              <label v-for="topping in menu.availableToppings" :key="topping">
+                <input type="checkbox" v-model="menu.selectedToppings" :value="topping"> {{ topping }}
+              </label>
+            </div>
           </div>
           <button class="add-button" @click="addToCart(menu)">Add to cart</button>
         </div>
@@ -39,6 +54,7 @@
             <div class="details">
               <h4>{{ item.name }}</h4>
               <p>{{ item.description }}</p>
+              <p v-if="item.toppings && item.toppings.length">Toppings: {{ item.toppings.join(', ') }}</p>
             </div>
             <div class="quantity">
               <button @click="updateQuantity(item, -1)">-</button>

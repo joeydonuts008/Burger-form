@@ -2,30 +2,47 @@
   el: '#app',
   data() {
     return {
-      cartItems: [
+      cartItems: [],
+      menuItems: [
         {
           id: 1,
           image: 'https://codehs.com/uploads/121af24f8407ee9ae1dd3dd8cbfc5379',
           name: 'Wagyu Cheeseburger',
-          description: 'Truffle aioli, cheddar, brioche bun',
-          quantity: 1,
-          price: 44.0
+          description: 'Juicy wagyu beef with cheddar and truffle aioli',
+          price: 44.0,
+          quantity: 1
         },
         {
           id: 2,
           image: 'https://codehs.com/uploads/c72f91fed1c4cd40a5a931cb0620cf48',
           name: 'Caesar Salad',
-          description: 'Parmesan, croutons, house dressing',
-          quantity: 1,
-          price: 24.0
+          description: 'Fresh romaine with parmesan and croutons',
+          price: 24.0,
+          quantity: 1
         },
         {
           id: 3,
           image: 'https://codehs.com/uploads/854a30c9139137da9fd7fc2bdf260659',
           name: 'Lobster Imperial',
-          description: 'Caviar, saffron, champagne cream',
-          quantity: 1,
-          price: 64.0
+          description: 'Lobster with saffron cream and caviar',
+          price: 64.0,
+          quantity: 1
+        },
+        {
+          id: 4,
+          image: 'https://codehs.com/uploads/5b5d0f6a733b3f158d0e1dbf5a1ccbd1',
+          name: 'Truffle Fries',
+          description: 'Golden fries tossed in truffle oil and parmesan',
+          price: 10.0,
+          quantity: 1
+        },
+        {
+          id: 5,
+          image: 'https://codehs.com/uploads/3f4e7a2c7c8c2b1b2d4e2a9d5a2f7b4e',
+          name: 'Chocolate Milkshake',
+          description: 'Rich chocolate shake with whipped cream',
+          price: 8.0,
+          quantity: 1
         }
       ],
       couponCode: '',
@@ -70,6 +87,24 @@
       if (this.cartItems.length === 0) {
         this.couponMessage = 'Your cart is empty';
       }
+    },
+    addToCart(menu) {
+      const quantity = Math.max(1, Number(menu.quantity) || 1);
+      const existing = this.cartItems.find(item => item.id === menu.id);
+      if (existing) {
+        existing.quantity += quantity;
+      } else {
+        this.cartItems.push({
+          id: menu.id,
+          image: menu.image,
+          name: menu.name,
+          description: menu.description,
+          quantity,
+          price: menu.price
+        });
+      }
+      menu.quantity = 1;
+      this.couponMessage = 'Added to cart!';
     },
     applyCoupon() {
       const code = this.couponCode.trim().toUpperCase();
